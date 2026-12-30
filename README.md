@@ -55,7 +55,7 @@ Shared behavior:
 5. Schedule the hourly cron (adjust user, PHP path, store path, log):
 
    ```cron
-   5 * * * * www-data /usr/bin/php /path/to/store/zc_plugins/JnsRecoverCartSales/v4.1.2/cron/recover_cart_sales_cron.php --auto >> /path/to/private/recover-cart-sales.log 2>&1
+   5 * * * * www-data /usr/bin/php /path/to/store/zc_plugins/JnsRecoverCartSales/v4.1.3/cron/recover_cart_sales_cron.php --auto >> /path/to/private/recover-cart-sales.log 2>&1
    ```
 
    The runner only sends when the plugin is enabled, automatic sending
@@ -134,3 +134,9 @@ and contributors; zenX update by JNS Flooring and Supplies.
 ## Send-history auto-delete
 
 Settings include **Auto-delete send history older than (days)**, default 14; set 0 to turn it off. Cleanup runs when the admin page loads and on the hourly cron, deletes only send-history/email-log rows older than that many days (never customer carts, reminder tracking, or opt-outs), and records the last cleanup time and deleted count in settings.
+
+
+## v4.1.3 (2026-12-30)
+
+- Direct-access guards: opening a plugin PHP file by its web address now shows "Illegal Access" instead of a server error.
+- Uninstall now removes the plugin's Configuration section once its settings are deleted (a shared section is kept while another plugin still uses it), so no empty section is left behind.

@@ -1,4 +1,5 @@
 <?php
+if (!defined('IS_ADMIN_FLAG') && PHP_SAPI !== 'cli') { die('Illegal Access'); }
 // Recover Cart Sales menu labels (combined zenX update).
 $define = [
     'BOX_TOOLS_RECOVER_CART' => 'Recover Cart Sales',
